@@ -16,6 +16,11 @@ import com.google.android.gms.location.Priority
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import androidx.lifecycle.viewModelScope
+import com.example.joego.Data.Dao.CoffeeDao
+import com.example.joego.Data.Entity.Coffee
+import kotlinx.coroutines.launch
+import com.example.joego.Data.Dao.listshop
 
 data class UserLocation(val latitude: Double, val longitude: Double)
 
@@ -28,6 +33,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _locationPermissionGranted = MutableStateFlow(checkPermission())
     val locationPermissionGranted: StateFlow<Boolean> = _locationPermissionGranted.asStateFlow()
+
+    private val _coffeeShops = MutableStateFlow<List<Coffee>>(emptyList())
+    val coffeeShops: StateFlow<List<Coffee>> = _coffeeShops.asStateFlow()
+
+    fun loadCoffeeShops(dao: CoffeeDao) {
+        viewModelScope.launch {
+            if (dao.getAll().isEmpty()) {
+                dao.insertAll(listshop) // seed only the first time
+            }
+            _coffeeShops.value = dao.getAll()
+        }
+    }
 
     private fun checkPermission(): Boolean {
         val context = getApplication<Application>()

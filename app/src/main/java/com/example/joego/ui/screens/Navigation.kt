@@ -33,13 +33,14 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-
+import com.example.joego.Data.Entity.Coffee
 import com.example.joego.MainViewModel
+
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Navigation() {
+fun Navigation(coffeeShops: List<Coffee>) {
 
     val mainViewModel: MainViewModel = viewModel()
     val navController = rememberNavController()
@@ -131,7 +132,7 @@ fun Navigation() {
             modifier = Modifier.padding(innerPadding)
         ) {
             composable(route = "map") {
-                MapScreen()
+                MapScreen(coffeeShops = coffeeShops)
             }
             composable(route = "cafeList") {
                 CafeList()
