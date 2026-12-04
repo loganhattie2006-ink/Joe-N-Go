@@ -1,10 +1,12 @@
 package com.example.joego.Data.Dao
 
+import android.graphics.drawable.Drawable
 import androidx.room3.Dao
 import androidx.room3.Delete
 import androidx.room3.Insert
 import androidx.room3.Query
 import com.example.joego.Data.Entity.Coffee
+import com.example.joego.R
 
 @Dao
 interface CoffeeDao {
@@ -33,8 +35,18 @@ val listshop = listOf(//this is where the data is hold
     Coffee(
         shop = "Bramble Cafe",
         reviews = 4.8f,
+        description = "Welcome to Bramble Cafe! We're so happy you're here.\n" +
+                "\n" +
+                "From coffee and espresso to baked goods and a customer favourite, our breakfast sandwich,\n" +
+                "we hope you can taste the passion that we put into every step. If we can make it here, we will!\n" +
+                "\n" +
+                "We love what we do and we'd love to share it with you soon!\n" +
+                "\n" +
+                "~ Miles, Jen, and our beloved team ~",
         address = "2851 Agricola St, Halifax, NS B3K 4E7",
         hours = "8 am - 3pm",
+        pictures = R.drawable.BrambleCafe,
+        prices = "10$-20$",
         lat = 44.658966f,
         long = -63.5982485f,
         isFavourite = false
@@ -52,6 +64,9 @@ val listshop = listOf(//this is where the data is hold
         shop = "Cafe Byron",
         reviews = 4.5f,
         address = "2456 Agricola St, Halifax, NS B3K 4C2",
+        description = "Cafe Byron is a cafe in Halifax Nova Scotia. Inspired by sunny days, coffee, community, good friends and waiting for the perfect wave",
+        prices = "10$-20$",
+        pictures = R.drawable.bryonCafe,
         hours = "7 am - 4 pm",
         lat = 44.6535f,
         long = -63.5914f,
@@ -117,8 +132,8 @@ val listshop = listOf(//this is where the data is hold
         reviews = 4.7f,
         address = "6100 Quinpool Rd, Halifax, NS B3L 1A1",
         hours = "6/30/2026 7:00:00",
-        lat = 44.647f,
-        long = -63.5734f,
+        lat = 44.6463503f,
+        long = -63.5930738f,
         isFavourite = false
     ),
     Coffee(
