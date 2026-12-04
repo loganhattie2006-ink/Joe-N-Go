@@ -21,10 +21,15 @@ import com.mapbox.maps.plugin.locationcomponent.createDefault2DPuck
 import com.mapbox.maps.plugin.locationcomponent.location
 import com.mapbox.maps.plugin.viewport.data.FollowPuckViewportStateBearing
 import com.mapbox.maps.plugin.viewport.data.FollowPuckViewportStateOptions
+import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import com.example.joego.Data.Entity.Coffee
+import com.mapbox.maps.extension.compose.annotation.generated.PointAnnotation
+import com.mapbox.maps.extension.compose.annotation.rememberIconImage
 
 @OptIn(MapboxExperimental::class)
 @Composable
-fun MapScreen(modifier: Modifier = Modifier) {
+fun MapScreen(modifier: Modifier = Modifier, coffeeShops: List<Coffee> = emptyList()) {
     val mapViewportState = rememberMapViewportState {
         setCameraOptions {
             center(Point.fromLngLat(-63.5752, 44.6488)) // HRM fallback until location arrives
@@ -58,6 +63,18 @@ fun MapScreen(modifier: Modifier = Modifier) {
                     puckBearingEnabled = true// add the move marker
                 }
                 recenter() // zoom to the user on launch
+            }
+            val markerIcon = rememberIconImage(
+                key = "coffee_marker",
+                painter = rememberVectorPainter(Icons.Default.LocationOn)
+            )
+            coffeeShops.forEach { shop ->
+                PointAnnotation(
+                    point = Point.fromLngLat(shop.long.toDouble(), shop.lat.toDouble())
+                ) {
+                    iconImage = markerIcon
+                    iconSize = 2.0 // tweak if the pins look too small or too big
+                }
             }
         }
 
