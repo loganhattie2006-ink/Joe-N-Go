@@ -8,6 +8,10 @@ import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -24,12 +28,20 @@ import com.mapbox.maps.plugin.viewport.data.FollowPuckViewportStateOptions
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import com.example.joego.Data.Entity.Coffee
+import com.example.joego.ui.components.CafeBottomSheet
 import com.mapbox.maps.extension.compose.annotation.generated.PointAnnotation
 import com.mapbox.maps.extension.compose.annotation.rememberIconImage
 
 @OptIn(MapboxExperimental::class)
 @Composable
-fun MapScreen(modifier: Modifier = Modifier, coffeeShops: List<Coffee> = emptyList()) {
+fun MapScreen(
+    modifier: Modifier = Modifier,
+    coffeeShops: List<Coffee> = emptyList(),
+    onSeeMore: (Int) -> Unit = {}
+) {
+    // id of the tapped cafe, null when the bottom sheet is closed
+    var selectedCafeId by rememberSaveable { mutableStateOf<Int?>(null) }
+
     val mapViewportState = rememberMapViewportState {
         setCameraOptions {
             center(Point.fromLngLat(-63.5752, 44.6488)) // HRM fallback until location arrives
@@ -74,6 +86,10 @@ fun MapScreen(modifier: Modifier = Modifier, coffeeShops: List<Coffee> = emptyLi
                 ) {
                     iconImage = markerIcon
                     iconSize = 2.0 // tweak if the pins look too small or too big
+                    interactionsState.onClicked {
+                        selectedCafeId = shop.id
+                        true // tap handled
+                    }
                 }
             }
         }
@@ -86,5 +102,16 @@ fun MapScreen(modifier: Modifier = Modifier, coffeeShops: List<Coffee> = emptyLi
         ) {
             Icon(Icons.Default.MyLocation, contentDescription = "Recenter on my location")
         }
+    }
+
+    coffeeShops.find { it.id == selectedCafeId }?.let { cafe ->
+        CafeBottomSheet(
+            cafe = cafe,
+            onDismiss = { selectedCafeId = null },
+            onSeeMore = {
+                selectedCafeId = null
+                onSeeMore(cafe.id)
+            }
+        )
     }
 }
