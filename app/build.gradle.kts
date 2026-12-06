@@ -80,4 +80,6 @@ dependencies {
     // Icons (for the nav menu buttons)
     implementation(libs.androidx.compose.material.icons.core)
     implementation(libs.androidx.compose.material.icons.extended)
+    // Flexbox
+    implementation(libs.androidx.compose.foundation.layout)
 }
