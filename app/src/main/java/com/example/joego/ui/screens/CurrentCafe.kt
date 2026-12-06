@@ -29,9 +29,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.joego.Data.Entity.Coffee
+import com.example.joego.ui.components.FavouriteButton
 
 @Composable
-fun CurrentCafe(cafe: Coffee, modifier: Modifier = Modifier) {
+fun CurrentCafe(cafe: Coffee, onToggleFavourite: () -> Unit, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -44,14 +45,12 @@ fun CurrentCafe(cafe: Coffee, modifier: Modifier = Modifier) {
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(cafe.shop, style = MaterialTheme.typography.headlineMedium)
-
             Row(verticalAlignment = Alignment.CenterVertically) {
                 StarRating(cafe.reviews)
                 Text("  ${cafe.reviews}", modifier = Modifier.weight(1f))
-                // TODO (favourites): add/remove button goes here
-                Icon(
-                    imageVector = if (cafe.isFavourite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                    contentDescription = if (cafe.isFavourite) "Favourite" else "Not favourite"
+                FavouriteButton(
+                    isFavourite = cafe.isFavourite,
+                    onToggle = onToggleFavourite
                 )
             }
 

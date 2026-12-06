@@ -38,8 +38,6 @@ import androidx.navigation.compose.rememberNavController
 import com.example.joego.Data.Entity.Coffee
 import com.example.joego.MainViewModel
 
-
-
 private const val CURRENT_CAFE_ROUTE = "currentCafe/{cafeId}"
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -48,8 +46,6 @@ fun Navigation(coffeeShops: List<Coffee>) {
 
     val mainViewModel: MainViewModel = viewModel()
     val navController = rememberNavController()
-    // Work out the current screen from the back stack, so the title and
-    // bottom bar stay correct when the user presses back
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
     val onCafeScreen = currentRoute == CURRENT_CAFE_ROUTE
@@ -60,7 +56,6 @@ fun Navigation(coffeeShops: List<Coffee>) {
     }
 
     fun openTab(route: String) {
-        // Close the cafe page first so it isn't saved and restored with the tab
         navController.popBackStack(CURRENT_CAFE_ROUTE, inclusive = true)
         navController.navigate(route) {
             popUpTo(navController.graph.findStartDestination().id) {
@@ -71,12 +66,11 @@ fun Navigation(coffeeShops: List<Coffee>) {
         }
     }
 
-    // START:   Permission for device location
     val launcher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { results ->
         if (results.values.any { it }) {
-            mainViewModel.refreshLocation() // call a function to get the current location for device
+            mainViewModel.refreshLocation()
         }
     }
 
@@ -88,7 +82,6 @@ fun Navigation(coffeeShops: List<Coffee>) {
             )
         )
     }
-    // END:     Permission for device location
 
     Scaffold(
         topBar = {
@@ -155,7 +148,10 @@ fun Navigation(coffeeShops: List<Coffee>) {
                 arguments = listOf(navArgument("cafeId") { type = NavType.IntType })
             ) { entry ->
                 val cafeId = entry.arguments?.getInt("cafeId")
-                coffeeShops.find { it.id == cafeId }?.let { CurrentCafe(cafe = it) }
+                coffeeShops.find { it.id == cafeId }?.let { cafe ->
+                    CurrentCafe(cafe = cafe, onToggleFavourite = { mainViewModel.toggleFavourite(cafe.id) }
+                    )
+                }
             }
         }
     }

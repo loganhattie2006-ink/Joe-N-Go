@@ -24,6 +24,9 @@ interface CoffeeDao {
     )
     suspend fun findByName(shop: String): Coffee
 
+    @Query("UPDATE Coffee SET is_Favourite = :isFavourite WHERE id = :id")
+    suspend fun setFavourite(id: Int, isFavourite: Boolean)
+
     @Insert
     suspend fun insertAll(coffees: List<Coffee>)
 

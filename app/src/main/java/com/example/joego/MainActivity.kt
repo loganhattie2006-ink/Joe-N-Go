@@ -20,6 +20,7 @@ class MainActivity : ComponentActivity() {
     private val db by lazy {
         Room.databaseBuilder<AppDatabase>(applicationContext, "Coffee")
             .setDriver(AndroidSQLiteDriver())
+            .fallbackToDestructiveMigration(dropAllTables = true)
             .build()
     }
 
