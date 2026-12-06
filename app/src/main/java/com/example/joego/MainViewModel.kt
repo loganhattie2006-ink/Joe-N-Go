@@ -21,6 +21,7 @@ import com.example.joego.Data.Dao.CoffeeDao
 import com.example.joego.Data.Entity.Coffee
 import kotlinx.coroutines.launch
 import com.example.joego.Data.Dao.listshop
+import kotlinx.coroutines.flow.update
 
 data class UserLocation(val latitude: Double, val longitude: Double)
 
@@ -37,12 +38,29 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _coffeeShops = MutableStateFlow<List<Coffee>>(emptyList())
     val coffeeShops: StateFlow<List<Coffee>> = _coffeeShops.asStateFlow()
 
+    // kept so the ViewModel can save favourite changes later
+    private var coffeeDao: CoffeeDao? = null
+
     fun loadCoffeeShops(dao: CoffeeDao) {
+        coffeeDao = dao
         viewModelScope.launch {
             if (dao.getAll().isEmpty()) {
                 dao.insertAll(listshop) // seed only the first time
             }
             _coffeeShops.value = dao.getAll()
+        }
+    }
+
+    fun toggleFavourite(cafeId: Int) {
+        val dao = coffeeDao ?: return
+        val cafe = _coffeeShops.value.find { it.id == cafeId } ?: return
+        val newValue = !cafe.isFavourite
+
+        viewModelScope.launch {
+            dao.setFavourite(cafeId, newValue)
+            _coffeeShops.update { list ->
+                list.map { if (it.id == cafeId) it.copy(isFavourite = newValue) else it }
+            }
         }
     }
 
