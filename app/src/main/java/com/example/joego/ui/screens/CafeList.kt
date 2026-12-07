@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccessTime
@@ -41,14 +43,24 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.example.joego.Data.Dao.CoffeeDao
+import com.example.joego.Data.Dao.listshop
+import com.example.joego.Data.Entity.Coffee
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CafeList() {
-    FilterButton()
+    LazyColumn {
+        item {
+            FilterButton()
+        }
 
-    // For loop looping through all cafe shops
-    CafeCard()
+        // For loop looping through all cafe shops
+        items(listshop) { cafe ->
+            CafeCard(cafe)
+        }
+    }
 }
 
 // Filter Button
@@ -61,11 +73,11 @@ fun FilterButton(onClick: () -> Unit = {}) {
 
 // Code Reference: https://medium.com/@rowaido.game/mastering-layout-basics-in-jetpack-compose-8f85853855e3
 @Composable
-fun CafeCard() {
+fun CafeCard(cafe: Coffee) {
     Card (
         modifier = Modifier
             .padding(16.dp)
-            .size(width = 300.dp, height = 150.dp)
+            .size(width = 400.dp, height = 150.dp)
     ) {
         // -------- Cafe Name
         // |  pic | Stars (star icon)
@@ -90,24 +102,27 @@ fun CafeCard() {
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier
             ) {
-//                Image(
-//                    painter = painterResource(R.drawable.me),
-//                    contentDescription = "Profile",
-//                    contentScale = ContentScale.Crop,
-//                    modifier = Modifier
-//                        .size(100.dp)
+                Image(
+                    painter = painterResource(cafe.pictures),
+                    contentDescription = "cafe.shop",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(80.dp)
 //                        .clip(CircleShape)
-//                )
+                )
                 Column(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = "CAFE NAME HERE",
+                        text = cafe.shop,
                         style = MaterialTheme.typography.titleLarge
                     )
-                    Text(
-                        text = "INFO"
-                    )
+
+                    Text(cafe.address)
+
+                    Text("${cafe.reviews}")
+
+                    Text(cafe.hours)
                 }
             }
         }
