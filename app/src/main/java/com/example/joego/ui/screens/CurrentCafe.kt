@@ -1,7 +1,8 @@
 package com.example.joego.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -17,10 +18,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.StarHalf
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material3.Card
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -56,11 +58,18 @@ fun CurrentCafe(cafe: Coffee, onToggleFavourite: () -> Unit, modifier: Modifier 
 
             Text(cafe.address)
             Text(cafe.hours)
-            // TODO: add a description column to Coffee, then show it here
-            Text("Description coming soon")
+            Text("Price: ${cafe.prices}")
+            Text(cafe.description)
         }
 
-        ImageCarousel()
+        //  since we only got one picture per cafe for now this doesnt really do much
+        // but if we setup coffee to get several pictures, we can build this list from them
+        // and the swipeable carousel below will show up automatically.
+        val images = listOf(cafe.pictures).filter { it != 0 }
+        when {
+            images.size > 1 -> ImageCarousel(images, cafe.shop)
+            images.size == 1 -> CafeImage(images.first(), cafe.shop)
+        }
     }
 }
 
@@ -83,9 +92,26 @@ private fun StarRating(rating: Float) {
 }
 
 @Composable
-private fun ImageCarousel() {
-    // Placeholder pages until we have real cafe photos
-    val pagerState = rememberPagerState(pageCount = { 3 })
+private fun CafeImage(@DrawableRes image: Int, shopName: String) {
+    Card(
+        modifier = Modifier
+            .padding(horizontal = 24.dp)
+            .fillMaxWidth()
+            .height(260.dp)
+    ) {
+        Image(
+            painter = painterResource(image),
+            contentDescription = "Photo of $shopName",
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
+        )
+    }
+}
+
+// swipeable photos, only used when a cafe has more than one
+@Composable
+private fun ImageCarousel(images: List<Int>, shopName: String) {
+    val pagerState = rememberPagerState(pageCount = { images.size })
     HorizontalPager(
         state = pagerState,
         contentPadding = PaddingValues(horizontal = 48.dp),
@@ -96,9 +122,12 @@ private fun ImageCarousel() {
                 .fillMaxWidth()
                 .height(260.dp)
         ) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Icon(Icons.Default.Image, contentDescription = "Photo ${page + 1} placeholder")
-            }
+            Image(
+                painter = painterResource(images[page]),
+                contentDescription = "Photo ${page + 1} of $shopName",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
         }
     }
 }

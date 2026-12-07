@@ -37,7 +37,8 @@ import com.mapbox.maps.extension.compose.annotation.rememberIconImage
 fun MapScreen(
     modifier: Modifier = Modifier,
     coffeeShops: List<Coffee> = emptyList(),
-    onSeeMore: (Int) -> Unit = {}
+    onSeeMore: (Int) -> Unit = {},
+    onToggleFavourite: (Int) -> Unit = {}
 ) {
     // id of the tapped cafe, null when the bottom sheet is closed
     var selectedCafeId by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -108,6 +109,7 @@ fun MapScreen(
         CafeBottomSheet(
             cafe = cafe,
             onDismiss = { selectedCafeId = null },
+            onToggleFavourite = { onToggleFavourite(cafe.id) },
             onSeeMore = {
                 selectedCafeId = null
                 onSeeMore(cafe.id)

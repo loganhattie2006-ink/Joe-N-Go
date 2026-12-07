@@ -5,12 +5,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -25,6 +21,7 @@ import com.example.joego.Data.Entity.Coffee
 fun CafeBottomSheet(
     cafe: Coffee,
     onDismiss: () -> Unit,
+    onToggleFavourite: () -> Unit,
     onSeeMore: () -> Unit
 ) {
     ModalBottomSheet(onDismissRequest = onDismiss) {
@@ -39,14 +36,14 @@ fun CafeBottomSheet(
                     Text(cafe.shop, style = MaterialTheme.typography.titleLarge)
                     Text("${cafe.reviews} \u2605", style = MaterialTheme.typography.bodyMedium)
                 }
-                // TODO (favourites): replace with the favourite button later
-                Icon(
-                    imageVector = if (cafe.isFavourite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                    contentDescription = if (cafe.isFavourite) "Favourite" else "Not favourite"
+                FavouriteButton(
+                    isFavourite = cafe.isFavourite,
+                    onToggle = onToggleFavourite
                 )
             }
             Text(cafe.address)
             Text(cafe.hours)
+            Text("Price: ${cafe.prices}")
             Button(onClick = onSeeMore) {
                 Text("See more")
             }

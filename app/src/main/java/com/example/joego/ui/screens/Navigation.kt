@@ -137,7 +137,8 @@ fun Navigation(coffeeShops: List<Coffee>) {
             composable(route = "map") {
                 MapScreen(
                     coffeeShops = coffeeShops,
-                    onSeeMore = { id -> navController.navigate("currentCafe/$id") }
+                    onSeeMore = { id -> navController.navigate("currentCafe/$id") },
+                    onToggleFavourite = { id -> mainViewModel.toggleFavourite(id) }
                 )
             }
             composable(route = "cafeList") {
