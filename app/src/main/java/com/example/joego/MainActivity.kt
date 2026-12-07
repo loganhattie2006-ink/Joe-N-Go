@@ -4,51 +4,39 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.ui.Modifier
-import com.example.joego.ui.screens.MapScreen
-import com.example.joego.ui.theme.JoeGoTheme
-import android.Manifest
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.room3.Room
+import androidx.sqlite.driver.AndroidSQLiteDriver
+import com.example.joego.Data.AppDatabase
 import com.example.joego.ui.screens.Navigation
+import com.example.joego.ui.theme.JoeGoTheme
 
 class MainActivity : ComponentActivity() {
+
+    // Built once for the whole Activity, instead of on every recomposition
+    private val db by lazy {
+        Room.databaseBuilder<AppDatabase>(applicationContext, "Coffee")
+            .setDriver(AndroidSQLiteDriver())
+            .fallbackToDestructiveMigration(dropAllTables = true)
+            .build()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             JoeGoTheme {
-                Navigation()
+                val viewModel: MainViewModel = viewModel()
+                val coffeeShops by viewModel.coffeeShops.collectAsStateWithLifecycle()
 
+                LaunchedEffect(Unit) {
+                    viewModel.loadCoffeeShops(db.CoffeeDao())
+                }
 
-//                val viewModel: MainViewModel = viewModel()
-//                val userLocation by viewModel.userLocation.collectAsStateWithLifecycle()
-//
-//                val permissionLauncher = rememberLauncherForActivityResult(
-//                    ActivityResultContracts.RequestMultiplePermissions()) { results ->
-//                    viewModel.onPermissionResult(results.values.any { it })
-//                }
-//                LaunchedEffect(Unit) {
-//                    if (viewModel.locationPermissionGranted.value) {viewModel.fetchLocation()
-//                    } else {
-//                        permissionLauncher.launch(
-//                            arrayOf(
-//                                Manifest.permission.ACCESS_FINE_LOCATION,
-//                                Manifest.permission.ACCESS_COARSE_LOCATION
-//                            )
-//                        )
-//                    }
-//                }
-//                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-//                    MapScreen(modifier = Modifier.padding(innerPadding)) // just set to open map for testing, change later
-//                }
+                Navigation(coffeeShops = coffeeShops)
             }
         }
     }
