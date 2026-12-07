@@ -155,7 +155,7 @@ val listshop = listOf(//this is where the data is hold
         shop = "Dilly Dally Coffee Cafe",
         reviews = 4.7f,
         address = "6100 Quinpool Rd, Halifax, NS B3L 1A1",
-        hours = "6/30/2026 7:00:00",
+        hours = "630- 5PM",
         description = "A quirky local cafe with excellent fresh lunch options and yummy baked goods. The Goddess Bowl was amazing! Highly recommend for lunch or coffee",
         prices = "10-20$",
         pictures = R.drawable.dilly_dally,
@@ -195,8 +195,8 @@ val listshop = listOf(//this is where the data is hold
         description = "Step into a sanctuary where coffee meets comfort. We curate every bean and bake every pastry with the intention of slowing down the world around you. Order Now",
         prices = "10-20$",
         pictures = R.drawable.lala,
-        lat = 44.6418f,
-        long = -63.5775f,
+        lat = 44.637333f,
+        long = -63.56916f,
         isFavourite = false
     ),
     Coffee(
