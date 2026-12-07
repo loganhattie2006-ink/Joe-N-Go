@@ -34,7 +34,11 @@ import com.example.joego.Data.Entity.Coffee
 import com.example.joego.ui.components.FavouriteButton
 
 @Composable
-fun CurrentCafe(cafe: Coffee, onToggleFavourite: () -> Unit, modifier: Modifier = Modifier) {
+fun CurrentCafe(
+    cafe: Coffee,
+    onToggleFavourite: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     Column(
         modifier = modifier
             .fillMaxSize()
