@@ -52,7 +52,7 @@ val listshop = listOf(//this is where the data is hold
         prices = "10$-20$",
         lat = 44.658966f,
         long = -63.5982485f,
-        isFavourite = false
+        isFavourite = true
     ),
     Coffee(
         shop = "Lucy's Hydrostone Café",
