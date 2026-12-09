@@ -2,7 +2,6 @@ package com.example.joego.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.annotation.DrawableRes
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -21,8 +20,6 @@ import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material3.Card
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -32,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.joego.Data.Entity.Coffee
 import com.example.joego.ui.components.FavouriteButton
+import com.example.joego.ui.components.PlaceholderCafeImage
 
 @Composable
 fun CurrentCafe(
@@ -70,9 +68,11 @@ fun CurrentCafe(
         // but if we setup coffee to get several pictures, we can build this list from them
         // and the swipeable carousel below will show up automatically.
         val images = listOf(cafe.pictures).filter { it != 0 }
-        when {
-            images.size > 1 -> ImageCarousel(images, cafe.shop)
-            images.size == 1 -> CafeImage(images.first(), cafe.shop)
+        if (images.size > 1) {
+            ImageCarousel(images, cafe.shop)
+        } else {
+            // 0 = no picture, SafeCafeImage shows the placeholder for it
+            CafeImage(images.firstOrNull() ?: 0, cafe.shop)
         }
     }
 }
@@ -103,10 +103,9 @@ private fun CafeImage(@DrawableRes image: Int, shopName: String) {
             .fillMaxWidth()
             .height(260.dp)
     ) {
-        Image(
-            painter = painterResource(image),
+        PlaceholderCafeImage(
+            image = image,
             contentDescription = "Photo of $shopName",
-            contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize()
         )
     }
@@ -126,10 +125,9 @@ private fun ImageCarousel(images: List<Int>, shopName: String) {
                 .fillMaxWidth()
                 .height(260.dp)
         ) {
-            Image(
-                painter = painterResource(images[page]),
+            PlaceholderCafeImage(
+                image = images[page],
                 contentDescription = "Photo ${page + 1} of $shopName",
-                contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
         }

@@ -3,7 +3,7 @@ package com.example.joego.ui.screens
 import android.R.attr.direction
 import androidx.compose.ui.semantics.Role
 import android.widget.ToggleButton
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.indication
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,8 +39,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -49,6 +47,7 @@ import com.example.joego.Data.Dao.listshop
 import com.example.joego.Data.Entity.Coffee
 
 import androidx.compose.material.icons.outlined.FavoriteBorder
+import com.example.joego.ui.components.PlaceholderCafeImage
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -180,10 +179,9 @@ fun CafeCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier
             ) {
-                Image(
-                    painter = painterResource(cafe.pictures),
-                    contentDescription = "cafe.shop",
-                    contentScale = ContentScale.Crop,
+                PlaceholderCafeImage(
+                    image = cafe.pictures,
+                    contentDescription = cafe.shop,
                     modifier = Modifier
                         .size(80.dp)
 //                        .clip(CircleShape)
