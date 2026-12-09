@@ -28,7 +28,7 @@ import com.mapbox.maps.plugin.viewport.data.FollowPuckViewportStateOptions
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import com.example.joego.Data.Entity.Coffee
-import com.example.joego.ui.components.CafeBottomSheet
+import com.example.joego.components.CafeBottomSheet
 import com.mapbox.maps.extension.compose.annotation.generated.PointAnnotation
 import com.mapbox.maps.extension.compose.annotation.rememberIconImage
 

@@ -28,7 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.joego.Data.Entity.Coffee
-import com.example.joego.ui.components.FavouriteButton
+import com.example.joego.components.FavouriteButton
 import com.example.joego.ui.components.PlaceholderCafeImage
 
 @Composable

@@ -139,9 +139,9 @@ fun Navigation(coffeeShops: List<Coffee>) {
             }
             composable(route = "cafeList") {
                 CafeList(
-                    onSeeMore = {id ->
-                        navController.navigate("currentCafe/$id")
-                    }
+                    coffeeShops = coffeeShops,
+                    onSeeMore = { id -> navController.navigate("currentCafe/$id") },
+                    onToggleFavourite = { id -> mainViewModel.toggleFavourite(id) }
                 )
             }
             composable(

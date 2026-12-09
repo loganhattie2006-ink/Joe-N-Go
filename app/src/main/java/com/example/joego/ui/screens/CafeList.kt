@@ -43,17 +43,19 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.example.joego.Data.Dao.CoffeeDao
-import com.example.joego.Data.Dao.listshop
 import com.example.joego.Data.Entity.Coffee
 
 import androidx.compose.material.icons.outlined.FavoriteBorder
+import com.example.joego.components.FavouriteButton
 import com.example.joego.ui.components.PlaceholderCafeImage
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CafeList(
-    onSeeMore: (Int) -> Unit
+    coffeeShops: List<Coffee>,
+    onSeeMore: (Int) -> Unit,
+    onToggleFavourite: (Int) -> Unit
 ) {
 
     var showFilters by remember {
@@ -66,9 +68,9 @@ fun CafeList(
 
     val displayedCafes =
         if (favoriteFilterEnabled) {
-            listshop.filter { it.isFavourite }
+            coffeeShops.filter { it.isFavourite }
         } else {
-            listshop
+            coffeeShops
         }
 
     LazyColumn {
@@ -128,7 +130,8 @@ fun CafeList(
 
             CafeCard(
                 cafe = cafe,
-                onClick = onSeeMore
+                onClick = onSeeMore,
+                onToggleFavourite = { onToggleFavourite(cafe.id) }
             )
         }
     }
@@ -150,7 +153,8 @@ fun FilterButton(
 @Composable
 fun CafeCard(
     cafe: Coffee,
-    onClick: (Int) -> Unit
+    onClick: (Int) -> Unit,
+    onToggleFavourite: () -> Unit
 ) {
     Card (
         modifier = Modifier
@@ -168,10 +172,9 @@ fun CafeCard(
                 .fillMaxSize() // box fills entire space
                 .padding(16.dp)
         ) {
-            Icon(
-                imageVector = Icons.Default.Favorite,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
+            FavouriteButton(
+                isFavourite = cafe.isFavourite,
+                onToggle = onToggleFavourite,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
             )
