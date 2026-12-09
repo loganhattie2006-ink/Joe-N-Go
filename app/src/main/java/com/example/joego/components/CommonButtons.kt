@@ -1,4 +1,4 @@
-package com.example.joego.ui.components
+package com.example.joego.components
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
