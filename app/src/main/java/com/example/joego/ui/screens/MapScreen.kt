@@ -31,6 +31,9 @@ import com.example.joego.Data.Entity.Coffee
 import com.example.joego.ui.components.CafeBottomSheet
 import com.mapbox.maps.extension.compose.annotation.generated.PointAnnotation
 import com.mapbox.maps.extension.compose.annotation.rememberIconImage
+import androidx.compose.ui.res.painterResource
+import com.example.joego.R
+import com.mapbox.maps.extension.style.layers.properties.generated.IconAnchor
 
 @OptIn(MapboxExperimental::class)
 @Composable
@@ -79,14 +82,15 @@ fun MapScreen(
             }
             val markerIcon = rememberIconImage(
                 key = "coffee_marker",
-                painter = rememberVectorPainter(Icons.Default.LocationOn)
+                painter = painterResource(R.drawable.coffee_marker)
             )
             coffeeShops.forEach { shop ->
                 PointAnnotation(
                     point = Point.fromLngLat(shop.long.toDouble(), shop.lat.toDouble())
                 ) {
                     iconImage = markerIcon
-                    iconSize = 2.0 // tweak if the pins look too small or too big
+                    iconSize = 1.0 // tweak: raise if the pins look too small, lower if too big
+                    iconAnchor = IconAnchor.BOTTOM // pin tip sits on the cafe's location
                     interactionsState.onClicked {
                         selectedCafeId = shop.id
                         true // tap handled
