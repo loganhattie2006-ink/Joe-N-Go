@@ -7,7 +7,7 @@ import androidx.sqlite.driver.AndroidSQLiteDriver
 import com.example.joego.Data.Dao.CoffeeDao
 import com.example.joego.Data.Entity.Coffee
 
-@Database(entities = [Coffee::class], version = 1)// this help knofie read the sqlLite
+@Database(entities = [Coffee::class], version = 2)// this help knofie read the sqlLite
 abstract class AppDatabase : RoomDatabase() {
     abstract fun CoffeeDao(): CoffeeDao
 }

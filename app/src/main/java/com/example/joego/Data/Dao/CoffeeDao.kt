@@ -24,6 +24,9 @@ interface CoffeeDao {
     )
     suspend fun findByName(shop: String): Coffee
 
+    @Query("UPDATE Coffee SET is_Favourite = :isFavourite WHERE id = :id")
+    suspend fun setFavourite(id: Int, isFavourite: Boolean)
+
     @Insert
     suspend fun insertAll(coffees: List<Coffee>)
 
@@ -45,11 +48,11 @@ val listshop = listOf(//this is where the data is hold
                 "~ Miles, Jen, and our beloved team ~",
         address = "2851 Agricola St, Halifax, NS B3K 4E7",
         hours = "8 am - 3pm",
-        pictures = R.drawable.brambleCafe,
+        pictures = R.drawable.bramble_cafe,
         prices = "10$-20$",
         lat = 44.658966f,
         long = -63.5982485f,
-        isFavourite = false
+        isFavourite = true
     ),
     Coffee(
         shop = "Lucy's Hydrostone Café",
@@ -58,7 +61,7 @@ val listshop = listOf(//this is where the data is hold
         hours = "9am  - 6pm ",
         description = "Formerly Julien's Patisserie, Lucy’s Hydrostone Café continues to serve the Hydrostone community with fresh baked bread, mouthwatering pastries, and the finest brewed coffee. Under new ownership, we’re excited to uphold a legacy that has been cherished for nearly 30 years. Visit us today and experience the warmth and charm of our café",
         prices = "10$-20$",
-        pictures = R.drawable.Lucky,
+        pictures = R.drawable.lucky,
         lat = 44.6623066f,
         long = -63.5990766f,
         isFavourite = false
@@ -69,7 +72,7 @@ val listshop = listOf(//this is where the data is hold
         address = "2456 Agricola St, Halifax, NS B3K 4C2",
         description = "Cafe Byron is a cafe in Halifax Nova Scotia. Inspired by sunny days, coffee, community, good friends and waiting for the perfect wave",
         prices = "10$-20$",
-        pictures = R.drawable.bryonCafe,
+        pictures = R.drawable.cafe_byron,
         hours = "7 am - 4 pm",
         lat = 44.6535f,
         long = -63.5914f,
@@ -81,7 +84,7 @@ val listshop = listOf(//this is where the data is hold
         address = "2959 Oxford St, Halifax, NS B3L 2W3",
         description = "Sully and Porter is a welcoming neighbourhood bakery & cafe in the heart of West End Halifax. With the added bonus of an ice cream window.",
         prices = "10$-20$",
-        pictures = R.drawable.SullyandPorterCafe,
+        pictures = R.drawable.sully_and_porter,
         hours = "7 am - 4 pm",
         lat = 44.65345f,
         long = -63.60831f,
@@ -94,7 +97,7 @@ val listshop = listOf(//this is where the data is hold
         hours = "8am - 6 pm ",
         description = "A unique coffee shop combining Hi-Fi listening with a record shop. Enjoy fresh-baked goods, matcha, and a curated selection of vinyl",
         prices = "1-10$",
-        pictures = R.drawable.RoomsCoffee,
+        pictures = R.drawable.rooms_coffee,
         lat = 44.6407f,
         long = -63.5706f,
         isFavourite = false
@@ -106,7 +109,7 @@ val listshop = listOf(//this is where the data is hold
         hours = "8am - 6 pm ",
         description = "Open Book Coffee, a unique bookstore and coffee shop that specializes in Atlantic books of all genres. author readings, and book signings. We exclusively serve ...",
         prices = "10-20$",
-        pictures = R.drawable.OpennBook,
+        pictures = R.drawable.open_book,
         lat = 44.66155f,
         long = -63.620063f,
         isFavourite = false
@@ -119,7 +122,7 @@ val listshop = listOf(//this is where the data is hold
                 "Sat & Sun 9-4",
         description = "Suda Table is a specialty coffee and bakery café in Halifax, Nova Scotia, serving house-made pastries, seasonal desserts, and carefully sourced espresso.",
         prices = "10-20$",
-        pictures = R.drawable.SudaTable,
+        pictures = R.drawable.suda_table,
         lat = 44.6596333f,
         long = -63.5952809f,
         isFavourite = false
@@ -143,7 +146,7 @@ val listshop = listOf(//this is where the data is hold
         hours = "7am - 6 pm",
         description = "East Cup is a coffee roastery and café … it offers a variety of signature coffee blends, single-origin beans, loose leaf teas, nuts, chocolates, and apparel.",
         prices = "10-20$",
-        pictures = R.drawable.EastCup,
+        pictures = R.drawable.east_cup,
         lat = 44.6461592f,
         long = -63.5903409f,
         isFavourite = false
@@ -155,7 +158,7 @@ val listshop = listOf(//this is where the data is hold
         hours = "630pm - 7pm",
         description = "A quirky local cafe with excellent fresh lunch options and yummy baked goods. The Goddess Bowl was amazing! Highly recommend for lunch or coffee",
         prices = "10-20$",
-        pictures = R.drawable.DillyDally,
+        pictures = R.drawable.dilly_dally,
         lat = 44.6463503f,
         long = -63.5930738f,
         isFavourite = false
@@ -166,7 +169,7 @@ val listshop = listOf(//this is where the data is hold
         address = "1656 Barrington St, Halifax, NS B3J 0C2",
         description = "Weird Harbour is small espresso bar. Nice coffee with almond milk. Beautiful, green spot and very pet friendly. 3.25% milk and Punch buggy espresso",
         prices = "1-10$",
-        pictures = R.drawable.Weiredhararbour,
+        pictures = R.drawable.weird_harbour,
         hours = "Mon- Fri: 7am-5pm",
         lat = 44.647f,
         long = -63.5734f,
@@ -191,9 +194,9 @@ val listshop = listOf(//this is where the data is hold
         hours = "9am - 9pm",
         description = "Step into a sanctuary where coffee meets comfort. We curate every bean and bake every pastry with the intention of slowing down the world around you. Order Now",
         prices = "10-20$",
-        pictures = R.drawable.LALA,
-        lat = 44.6418f,
-        long = -63.5775f,
+        pictures = R.drawable.lala,
+        lat = 44.637333f,
+        long = -63.56916f,
         isFavourite = false
     ),
     Coffee(
@@ -201,7 +204,7 @@ val listshop = listOf(//this is where the data is hold
         reviews = 4.5f,
         address = "5147 Morris St, Halifax, NS B3J 1B1",
         description = "We are Wired Monk, where passion for coffee meets craftsmanship, delivering Canadian artisan-roasted perfection in every bean since 1998.",
-        pictures = R.drawable.WireMonk,
+        pictures = R.drawable.wire_monk,
         prices = "10-20$",
         hours = "5 am - 5pm",
         lat = 44.6422334f,
@@ -215,7 +218,7 @@ val listshop = listOf(//this is where the data is hold
         hours = "6am - 6pm",
         description = "Java Blend Coffee is a small, locally owned roaster … light and fruity blends or full-bodied, bold roasts, Made with real fruit! Specialty coffee roasting",
         prices = "1-10$",
-        pictures = R.drawable.JavaBlendCoffee,
+        pictures = R.drawable.java_blend_coffee,
         lat = 44.6543961f,
         long = -63.5954552f,
         isFavourite = false
@@ -227,7 +230,7 @@ val listshop = listOf(//this is where the data is hold
         hours = "7am - 6pm",
         description = "The Bread Lounge Bakery & Cafe has kept Halifax well fed with fresh bread, pastries, cakes and sandwiches.",
         prices = "1-20$",
-        pictures = R.drawable.BreadLounge,
+        pictures = R.drawable.bread_lounge,
         lat = 44.6594379f,
         long = -63.6012981f,
         isFavourite = false
