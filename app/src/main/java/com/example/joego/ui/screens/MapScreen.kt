@@ -29,11 +29,11 @@ import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import com.example.joego.Data.Entity.Coffee
 import com.example.joego.ui.components.CafeBottomSheet
+import com.example.joego.ui.components.CafeSearchBar
+import com.mapbox.maps.dsl.cameraOptions
+import com.mapbox.maps.plugin.animation.MapAnimationOptions
 import com.mapbox.maps.extension.compose.annotation.generated.PointAnnotation
 import com.mapbox.maps.extension.compose.annotation.rememberIconImage
-import androidx.compose.ui.res.painterResource
-import com.example.joego.R
-import com.mapbox.maps.extension.style.layers.properties.generated.IconAnchor
 
 @OptIn(MapboxExperimental::class)
 @Composable
@@ -82,15 +82,14 @@ fun MapScreen(
             }
             val markerIcon = rememberIconImage(
                 key = "coffee_marker",
-                painter = painterResource(R.drawable.coffee_marker)
+                painter = rememberVectorPainter(Icons.Default.LocationOn)
             )
             coffeeShops.forEach { shop ->
                 PointAnnotation(
                     point = Point.fromLngLat(shop.long.toDouble(), shop.lat.toDouble())
                 ) {
                     iconImage = markerIcon
-                    iconSize = 1.0 // tweak: raise if the pins look too small, lower if too big
-                    iconAnchor = IconAnchor.BOTTOM // pin tip sits on the cafe's location
+                    iconSize = 2.0 // tweak if the pins look too small or too big
                     interactionsState.onClicked {
                         selectedCafeId = shop.id
                         true // tap handled
@@ -107,6 +106,23 @@ fun MapScreen(
         ) {
             Icon(Icons.Default.MyLocation, contentDescription = "Recenter on my location")
         }
+
+        CafeSearchBar(
+            cafes = coffeeShops,
+            onCafeSelected = { cafe ->
+                selectedCafeId = cafe.id // opens the bottom sheet
+                mapViewportState.flyTo(
+                    cameraOptions {
+                        center(Point.fromLngLat(cafe.long.toDouble(), cafe.lat.toDouble()))
+                        zoom(15.0)
+                    },
+                    MapAnimationOptions.mapAnimationOptions { duration(1500) }
+                )
+            },
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+        )
     }
 
     coffeeShops.find { it.id == selectedCafeId }?.let { cafe ->
