@@ -29,11 +29,15 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        resValue(
-            "string",
-            "mapbox_access_token",
-            localProps.getProperty("MAPBOX_ACCESS_TOKEN") ?: ""
-        )
+        val mapboxToken = (localProps.getProperty("MAPBOX_ACCESS_TOKEN")
+            ?: localProps.getProperty("MAPBBOX_ACCESS_TOKEN"))?.trim()?.takeIf { it.isNotEmpty() }
+        if (mapboxToken != null) {
+            resValue(
+                "string",
+                "mapbox_access_token",
+                mapboxToken
+            )
+        }
     }
 
 
