@@ -33,6 +33,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.joego.Data.Entity.Coffee
 import com.example.joego.MainViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 private const val CURRENT_CAFE_ROUTE = "currentCafe/{cafeId}"
 
@@ -41,6 +42,7 @@ private const val CURRENT_CAFE_ROUTE = "currentCafe/{cafeId}"
 fun Navigation(coffeeShops: List<Coffee>) {
 
     val mainViewModel: MainViewModel = viewModel()
+    val cafeToShowOnMap by mainViewModel.cafeToShowOnMap.collectAsStateWithLifecycle()
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
@@ -134,12 +136,14 @@ fun Navigation(coffeeShops: List<Coffee>) {
                 MapScreen(
                     coffeeShops = coffeeShops,
                     onSeeMore = { id -> navController.navigate("currentCafe/$id") },
-                    onToggleFavourite = { id -> mainViewModel.toggleFavourite(id) }
+                    onToggleFavourite = { id -> mainViewModel.toggleFavourite(id) },
+                    cafeToShow = cafeToShowOnMap,
+                    onCafeShown = { mainViewModel.clearCafeToShowOnMap() }
                 )
             }
             composable(route = "cafeList") {
                 CafeList(
-                    onSeeMore = {id ->
+                    onSeeMore = { id ->
                         navController.navigate("currentCafe/$id")
                     }
                 )
@@ -150,7 +154,13 @@ fun Navigation(coffeeShops: List<Coffee>) {
             ) { entry ->
                 val cafeId = entry.arguments?.getInt("cafeId")
                 coffeeShops.find { it.id == cafeId }?.let { cafe ->
-                    CurrentCafe(cafe = cafe, onToggleFavourite = { mainViewModel.toggleFavourite(cafe.id) }
+                    CurrentCafe(
+                        cafe = cafe,
+                        onToggleFavourite = { mainViewModel.toggleFavourite(cafe.id) },
+                        onShowOnMap = {
+                            mainViewModel.showCafeOnMap(cafe.id)
+                            openTab("map")
+                        }
                     )
                 }
             }
