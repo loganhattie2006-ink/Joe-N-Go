@@ -54,6 +54,8 @@ import com.example.joego.Data.Dao.CoffeeDao
 import com.example.joego.Data.Dao.listshop
 import com.example.joego.Data.Entity.Coffee
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.material.icons.filled.Done
+import androidx.compose.material.icons.filled.DoneOutline
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ButtonGroupDefaults
@@ -89,7 +91,7 @@ fun CafeList(
         item {
 
             // --------------------------------------------------
-            ButtonGroupSample()
+            Filter()
 
             FilterButton(
                 onClick = {
@@ -227,59 +229,14 @@ fun CafeCard(
     }
 }
 
-// Code Credit: https://developer.android.com/develop/ui/compose/components/button-group
-@Composable
-fun ButtonGroup(
-    onFilterSelected: (String) -> Unit
-) {
-
-    val options = listOf("Favorite", "Open", "Rating")
-
-    var selectedIndex by remember {
-        mutableIntStateOf(0)
-    }
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 8.dp),
-        horizontalArrangement = Arrangement.SpaceEvenly
-    ) {
-
-        options.forEachIndexed { index, label ->
-
-            OutlinedButton(
-                onClick = {
-                    selectedIndex = index
-                    onFilterSelected(label)
-                }
-            ) {
-                Text(label)
-            }
-        }
-    }
-}
-
-@Composable
-fun ButtonGroupSample() {
-    val numButtons = 10
-    ButtonGroup(
-        overflowIndicator = { menuState ->
-            ButtonGroupDefaults.OverflowIndicator(menuState = menuState)
-        }
-    ) {
-        for (i in 0 until numButtons) {
-            clickableItem(onClick = {}, label = "$i")
-        }
-    }
-}
-
+// Composable credit: https://developer.android.com/develop/ui/compose/components/button-group
 @OptIn(ExperimentalFlexBoxApi::class)
 @Composable
 fun Filter() {
-    val options = listOf("Favourite", "Rating", "Open")
+    val options = listOf("All", "Favourite", "Rating", "Open")
     val unCheckedIcons =
         listOf(
+            Icons.Default.DoneOutline,
             Icons.Default.FavoriteBorder,
             Icons.Default.StarBorder,
             Icons.Default.HourglassEmpty
@@ -287,6 +244,7 @@ fun Filter() {
         )
     val checkedIcons =
         listOf(
+            Icons.Default.Done,
             Icons.Default.Favorite,
             Icons.Default.Star,
             Icons.Default.HourglassFull
@@ -322,8 +280,13 @@ fun Filter() {
                         ),
                     contentDescription = null,
                 )
-                Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
-                Text(label)
+//                Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
+//                Text(label)
+                if (selectedIndex != index) {
+                    Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
+                    Text(label)
+                }
+
             }
         }
     }

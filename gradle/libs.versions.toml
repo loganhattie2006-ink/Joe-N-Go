@@ -15,7 +15,7 @@ mapsComposeNdk27 = "11.34.2"
 navigationCompose = "2.10.2"
 playServicesLocation = "21.4.0"
 material3 = "1.5.0"
-ui = "1.13.1"
+ui = "1.12.1"
 
 [libraries]
 android-ndk27 = { module = "com.mapbox.maps:android-ndk27", version.ref = "androidNdk27" }
