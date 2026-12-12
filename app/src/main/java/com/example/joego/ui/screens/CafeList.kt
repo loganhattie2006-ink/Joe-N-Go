@@ -59,6 +59,7 @@ import androidx.compose.material.icons.filled.DoneOutline
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -104,12 +105,17 @@ fun CafeCard(
     onClick: (Int) -> Unit
 ) {
     Card (
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.primary, // Background color
+            contentColor = MaterialTheme.colorScheme.onPrimary // Text/icon color
+        ),
         modifier = Modifier
             .padding(16.dp)
             .size(width = 400.dp, height = 150.dp)
             .clickable {
                 onClick(cafe.id)
-            }
+            },
+
     ) {
 
         // Heart icon
@@ -123,7 +129,7 @@ fun CafeCard(
             Icon(
                 imageVector = Icons.Default.Favorite,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
+                tint = MaterialTheme.colorScheme.secondary,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
             )
