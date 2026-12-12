@@ -67,90 +67,31 @@ import com.example.joego.ui.components.FavouriteButton
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CafeList(
-    onSeeMore: (Int) -> Unit
-) {
-
-    var showFilters by remember {
-        mutableStateOf(false)
+fun CafeList(onSeeMore: (Int) -> Unit) {
+    var selectedFilter by remember {
+        mutableStateOf("All")
     }
 
-    var favoriteFilterEnabled by remember {
-        mutableStateOf(false)
+    val displayedCafes = when (selectedFilter) {
+        "Favourite" -> listshop.filter { it.isFavourite }
+        else -> listshop
     }
-
-    val displayedCafes =
-        if (favoriteFilterEnabled) {
-            listshop.filter { it.isFavourite }
-        } else {
-            listshop
-        }
 
     LazyColumn {
-
         item {
-
-            // --------------------------------------------------
-            Filter()
-
-            FilterButton(
-                onClick = {
-                    showFilters = !showFilters
+            Filter(
+                onFilterSelected = { filter ->
+                    selectedFilter = filter
                 }
             )
-
-            if (showFilters) {
-
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceEvenly
-                ) {
-
-                    OutlinedButton(
-                        onClick = {
-                            favoriteFilterEnabled =
-                                !favoriteFilterEnabled
-                        }
-                    ) {
-                        Text(
-                            if (favoriteFilterEnabled)
-                                "Favorites" // CHANGE SO THE BUTTON SHOWS ITS PRESSED
-                            else
-                                "Favorites"
-                        )
-                    }
-
-                    OutlinedButton(
-                        onClick = {
-                            // Open filter later
-                        }
-                    ) {
-                        Text("Open")
-                    }
-
-                    OutlinedButton(
-                        onClick = {
-                            // Rating filter later
-                        }
-                    ) {
-                        Text("Rating")
-                    }
-                }
-            }
         }
 
-        // for loop dispaying cafes
         items(displayedCafes) { cafe ->
-
             CafeCard(
                 cafe = cafe,
-//                onClick = onSeeMore
                 onClick = {
                     onSeeMore(cafe.id)
                 }
-
             )
         }
     }
@@ -232,8 +173,9 @@ fun CafeCard(
 // Composable credit: https://developer.android.com/develop/ui/compose/components/button-group
 @OptIn(ExperimentalFlexBoxApi::class)
 @Composable
-fun Filter() {
+fun Filter(onFilterSelected: (String) -> Unit) {
     val options = listOf("All", "Favourite", "Rating", "Open")
+
     val unCheckedIcons =
         listOf(
             Icons.Default.DoneOutline,
@@ -253,40 +195,42 @@ fun Filter() {
     var selectedIndex by remember { mutableIntStateOf(0) }
 
     FlowRow(
-        modifier = Modifier.padding(horizontal = 8.dp).fillMaxWidth(),
-//        config = {
-//            direction(FlexDirection.Row)
-//            wrap(FlexWrap.Wrap)
-//            columnGap(ButtonGroupDefaults.ConnectedSpaceBetween)
-//            rowGap(2.dp)
-//        },
+        modifier = Modifier
+            .padding(horizontal = 8.dp)
+            .fillMaxWidth(),
     ) {
         options.forEachIndexed { index, label ->
             ToggleButton(
                 checked = selectedIndex == index,
-                onCheckedChange = { selectedIndex = index },
-//                shapes =
-//                    when (index) {
-//                        0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-//                        options.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
-//                        else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-//                    },
+                onCheckedChange = {
+                    selectedIndex = index
+                    onFilterSelected(options[index])
+                },
                 modifier = Modifier.semantics { role = Role.RadioButton },
             ) {
                 Icon(
-                    painter =
-                        rememberVectorPainter(
-                            if (selectedIndex == index) checkedIcons[index] else unCheckedIcons[index]
-                        ),
-                    contentDescription = null,
+                    imageVector =
+                        if (selectedIndex == index)
+                            checkedIcons[index]
+                        else
+                            unCheckedIcons[index],
+                    contentDescription = label
                 )
+
+//                Icon(
+//                    painter =
+//                        rememberVectorPainter(
+//                            if (selectedIndex == index) checkedIcons[index] else unCheckedIcons[index]
+//                        ),
+//                    contentDescription = null,
+//                )
+
 //                Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
 //                Text(label)
                 if (selectedIndex != index) {
                     Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
                     Text(label)
                 }
-
             }
         }
     }
