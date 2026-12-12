@@ -17,10 +17,21 @@ fun FavouriteButton(
 ) {
     IconButton(onClick = onToggle, modifier = modifier) {
         Icon(
-            imageVector = if (isFavourite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-            contentDescription = if (isFavourite) "Remove from favourites" else "Add to favourites",
-            tint = if (isFavourite) MaterialTheme.colorScheme.error
-            else MaterialTheme.colorScheme.onSurfaceVariant
+            imageVector =
+                if (isFavourite)
+                    Icons.Default.Favorite
+                else
+                    Icons.Default.FavoriteBorder,
+            contentDescription =
+                if (isFavourite)
+                    "Remove from favourites"
+                else
+                    "Add to favourites",
+            tint =
+                if (isFavourite)
+                    MaterialTheme.colorScheme.error
+            else
+                MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }

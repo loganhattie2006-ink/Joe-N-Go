@@ -2,12 +2,16 @@ package com.example.joego.ui.screens
 
 import android.R.attr.direction
 import androidx.compose.ui.semantics.Role
-import android.widget.ToggleButton
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.indication
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalFlexBoxApi
+import androidx.compose.foundation.layout.FlexBox
+import androidx.compose.foundation.layout.FlexDirection
+import androidx.compose.foundation.layout.FlexWrap
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,6 +26,8 @@ import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.AccessTimeFilled
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.HourglassEmpty
+import androidx.compose.material.icons.filled.HourglassFull
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material3.Card
@@ -39,110 +45,56 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.example.joego.Data.Dao.CoffeeDao
 import com.example.joego.Data.Dao.listshop
 import com.example.joego.Data.Entity.Coffee
-
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.material.icons.filled.Done
+import androidx.compose.material.icons.filled.DoneOutline
 import androidx.compose.material.icons.outlined.FavoriteBorder
-import com.example.joego.ui.components.PlaceholderCafeImage
+import androidx.compose.material3.ButtonGroup
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ToggleButtonDefaults
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import com.example.joego.ui.components.FavouriteButton
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CafeList(
-    onSeeMore: (Int) -> Unit
-) {
-
-    var showFilters by remember {
-        mutableStateOf(false)
+fun CafeList(onSeeMore: (Int) -> Unit) {
+    var selectedFilter by remember {
+        mutableStateOf("All")
     }
 
-    var favoriteFilterEnabled by remember {
-        mutableStateOf(false)
+    val displayedCafes = when (selectedFilter) {
+        "Favourite" -> listshop.filter { it.isFavourite }
+        else -> listshop
     }
-
-    val displayedCafes =
-        if (favoriteFilterEnabled) {
-            listshop.filter { it.isFavourite }
-        } else {
-            listshop
-        }
 
     LazyColumn {
-
         item {
-
-            FilterButton(
-                onClick = {
-                    showFilters = !showFilters
+            Filter(
+                onFilterSelected = { filter ->
+                    selectedFilter = filter
                 }
             )
-
-            if (showFilters) {
-
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceEvenly
-                ) {
-
-                    OutlinedButton(
-                        onClick = {
-                            favoriteFilterEnabled =
-                                !favoriteFilterEnabled
-                        }
-                    ) {
-                        Text(
-                            if (favoriteFilterEnabled)
-                                "Favorites" // CHANGE SO THE BUTTON SHOWS ITS PRESSED
-                            else
-                                "Favorites"
-                        )
-                    }
-
-                    OutlinedButton(
-                        onClick = {
-                            // Open filter later
-                        }
-                    ) {
-                        Text("Open")
-                    }
-
-                    OutlinedButton(
-                        onClick = {
-                            // Rating filter later
-                        }
-                    ) {
-                        Text("Rating")
-                    }
-                }
-            }
         }
 
-        // for loop dispaying cafes
         items(displayedCafes) { cafe ->
-
             CafeCard(
                 cafe = cafe,
-                onClick = onSeeMore
+                onClick = {
+                    onSeeMore(cafe.id)
+                }
             )
         }
-    }
-}
-
-// Filter Button
-@Composable
-fun FilterButton(
-    onClick: () -> Unit = {}
-) {
-    OutlinedButton(
-        onClick = { onClick() }
-    ) {
-        Text("Filter")
     }
 }
 
@@ -153,12 +105,17 @@ fun CafeCard(
     onClick: (Int) -> Unit
 ) {
     Card (
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.primary, // Background color
+            contentColor = MaterialTheme.colorScheme.onPrimary // Text/icon color
+        ),
         modifier = Modifier
             .padding(16.dp)
             .size(width = 400.dp, height = 150.dp)
             .clickable {
                 onClick(cafe.id)
-            }
+            },
+
     ) {
 
         // Heart icon
@@ -168,10 +125,11 @@ fun CafeCard(
                 .fillMaxSize() // box fills entire space
                 .padding(16.dp)
         ) {
+
             Icon(
                 imageVector = Icons.Default.Favorite,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
+                tint = MaterialTheme.colorScheme.secondary,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
             )
@@ -179,12 +137,12 @@ fun CafeCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier
             ) {
-                PlaceholderCafeImage(
-                    image = cafe.pictures,
-                    contentDescription = cafe.shop,
+                Image(
+                    painter = painterResource(cafe.pictures),
+                    contentDescription = "cafe.shop",
+                    contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .size(80.dp)
-//                        .clip(CircleShape)
                 )
                 Column(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -205,34 +163,57 @@ fun CafeCard(
     }
 }
 
-// Code Credit: https://developer.android.com/develop/ui/compose/components/button-group
+// Composable credit: https://developer.android.com/develop/ui/compose/components/button-group
+@OptIn(ExperimentalFlexBoxApi::class)
 @Composable
-fun ButtonGroup(
-    onFilterSelected: (String) -> Unit
-) {
+fun Filter(onFilterSelected: (String) -> Unit) {
+    val options = listOf("All", "Favourite", "Rating", "Open")
 
-    val options = listOf("Favorite", "Open", "Rating")
+    val unCheckedIcons =
+        listOf(
+            Icons.Default.DoneOutline,
+            Icons.Default.FavoriteBorder,
+            Icons.Default.StarBorder,
+            Icons.Default.HourglassEmpty
 
-    var selectedIndex by remember {
-        mutableIntStateOf(0)
-    }
+        )
+    val checkedIcons =
+        listOf(
+            Icons.Default.Done,
+            Icons.Default.Favorite,
+            Icons.Default.Star,
+            Icons.Default.HourglassFull
 
-    Row(
+        )
+    var selectedIndex by remember { mutableIntStateOf(0) }
+
+    FlowRow(
         modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 8.dp),
-        horizontalArrangement = Arrangement.SpaceEvenly
+            .padding(horizontal = 8.dp)
+            .fillMaxWidth(),
     ) {
-
         options.forEachIndexed { index, label ->
-
-            OutlinedButton(
-                onClick = {
+            ToggleButton(
+                checked = selectedIndex == index,
+                onCheckedChange = {
                     selectedIndex = index
-                    onFilterSelected(label)
-                }
+                    onFilterSelected(options[index])
+                },
+                modifier = Modifier.semantics { role = Role.RadioButton },
             ) {
-                Text(label)
+                Icon(
+                    imageVector =
+                        if (selectedIndex == index)
+                            checkedIcons[index]
+                        else
+                            unCheckedIcons[index],
+                    contentDescription = label
+                )
+
+                if (selectedIndex != index) {
+                    Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
+                    Text(label)
+                }
             }
         }
     }
