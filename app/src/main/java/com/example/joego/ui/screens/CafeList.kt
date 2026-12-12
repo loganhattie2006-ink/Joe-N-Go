@@ -2,13 +2,16 @@ package com.example.joego.ui.screens
 
 import android.R.attr.direction
 import androidx.compose.ui.semantics.Role
-import android.widget.ToggleButton
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.indication
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalFlexBoxApi
+import androidx.compose.foundation.layout.FlexBox
+import androidx.compose.foundation.layout.FlexDirection
+import androidx.compose.foundation.layout.FlexWrap
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -23,6 +26,8 @@ import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.AccessTimeFilled
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.HourglassEmpty
+import androidx.compose.material.icons.filled.HourglassFull
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material3.Card
@@ -48,8 +53,14 @@ import androidx.compose.ui.unit.dp
 import com.example.joego.Data.Dao.CoffeeDao
 import com.example.joego.Data.Dao.listshop
 import com.example.joego.Data.Entity.Coffee
-
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material3.ButtonGroup
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ToggleButtonDefaults
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import com.example.joego.ui.components.FavouriteButton
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -76,6 +87,9 @@ fun CafeList(
     LazyColumn {
 
         item {
+
+            // --------------------------------------------------
+            ButtonGroupSample()
 
             FilterButton(
                 onClick = {
@@ -174,6 +188,7 @@ fun CafeCard(
                 .fillMaxSize() // box fills entire space
                 .padding(16.dp)
         ) {
+
             Icon(
                 imageVector = Icons.Default.Favorite,
                 contentDescription = null,
@@ -239,6 +254,75 @@ fun ButtonGroup(
                     onFilterSelected(label)
                 }
             ) {
+                Text(label)
+            }
+        }
+    }
+}
+
+@Composable
+fun ButtonGroupSample() {
+    val numButtons = 10
+    ButtonGroup(
+        overflowIndicator = { menuState ->
+            ButtonGroupDefaults.OverflowIndicator(menuState = menuState)
+        }
+    ) {
+        for (i in 0 until numButtons) {
+            clickableItem(onClick = {}, label = "$i")
+        }
+    }
+}
+
+@OptIn(ExperimentalFlexBoxApi::class)
+@Composable
+fun Filter() {
+    val options = listOf("Favourite", "Rating", "Open")
+    val unCheckedIcons =
+        listOf(
+            Icons.Default.FavoriteBorder,
+            Icons.Default.StarBorder,
+            Icons.Default.HourglassEmpty
+
+        )
+    val checkedIcons =
+        listOf(
+            Icons.Default.Favorite,
+            Icons.Default.Star,
+            Icons.Default.HourglassFull
+
+        )
+    var selectedIndex by remember { mutableIntStateOf(0) }
+
+    FlowRow(
+        modifier = Modifier.padding(horizontal = 8.dp).fillMaxWidth(),
+//        config = {
+//            direction(FlexDirection.Row)
+//            wrap(FlexWrap.Wrap)
+//            columnGap(ButtonGroupDefaults.ConnectedSpaceBetween)
+//            rowGap(2.dp)
+//        },
+    ) {
+        options.forEachIndexed { index, label ->
+            ToggleButton(
+                checked = selectedIndex == index,
+                onCheckedChange = { selectedIndex = index },
+//                shapes =
+//                    when (index) {
+//                        0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+//                        options.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+//                        else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+//                    },
+                modifier = Modifier.semantics { role = Role.RadioButton },
+            ) {
+                Icon(
+                    painter =
+                        rememberVectorPainter(
+                            if (selectedIndex == index) checkedIcons[index] else unCheckedIcons[index]
+                        ),
+                    contentDescription = null,
+                )
+                Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
                 Text(label)
             }
         }
