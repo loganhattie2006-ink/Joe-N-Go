@@ -97,18 +97,6 @@ fun CafeList(onSeeMore: (Int) -> Unit) {
     }
 }
 
-// Filter Button
-@Composable
-fun FilterButton(
-    onClick: () -> Unit = {}
-) {
-    OutlinedButton(
-        onClick = { onClick() }
-    ) {
-        Text("Filter")
-    }
-}
-
 // Code Reference: https://medium.com/@rowaido.game/mastering-layout-basics-in-jetpack-compose-8f85853855e3
 @Composable
 fun CafeCard(
@@ -149,7 +137,6 @@ fun CafeCard(
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .size(80.dp)
-//                        .clip(CircleShape)
                 )
                 Column(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -217,16 +204,6 @@ fun Filter(onFilterSelected: (String) -> Unit) {
                     contentDescription = label
                 )
 
-//                Icon(
-//                    painter =
-//                        rememberVectorPainter(
-//                            if (selectedIndex == index) checkedIcons[index] else unCheckedIcons[index]
-//                        ),
-//                    contentDescription = null,
-//                )
-
-//                Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
-//                Text(label)
                 if (selectedIndex != index) {
                     Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
                     Text(label)
