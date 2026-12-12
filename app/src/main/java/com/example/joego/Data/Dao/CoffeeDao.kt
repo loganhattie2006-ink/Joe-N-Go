@@ -36,6 +36,7 @@ interface CoffeeDao {
 
 val listshop = listOf(//this is where the data is hold
     Coffee(
+        id = 1,
         shop = "Bramble Cafe",
         reviews = 4.8f,
         description = "Welcome to Bramble Cafe! We're so happy you're here.\n" +
@@ -55,6 +56,7 @@ val listshop = listOf(//this is where the data is hold
         isFavourite = true
     ),
     Coffee(
+        id = 2,
         shop = "Lucy's Hydrostone Café",
         reviews = 4.8f,
         address = "5517 Young St, Halifax, NS B3K 1Z7",
@@ -67,6 +69,7 @@ val listshop = listOf(//this is where the data is hold
         isFavourite = false
     ),
     Coffee(
+        id = 3,
         shop = "Cafe Byron",
         reviews = 4.5f,
         address = "2456 Agricola St, Halifax, NS B3K 4C2",
@@ -79,6 +82,7 @@ val listshop = listOf(//this is where the data is hold
         isFavourite = false
     ),
     Coffee(
+        id = 4,
         shop = "Sully and Porter Cafe",
         reviews = 4.7f,
         address = "2959 Oxford St, Halifax, NS B3L 2W3",
@@ -91,6 +95,7 @@ val listshop = listOf(//this is where the data is hold
         isFavourite = false
     ),
     Coffee(
+        id = 5,
         shop = "Rooms Coffee",
         reviews = 4.7f,
         address = "1237 Barrington St, Halifax, NS B3J 1Y3",
@@ -103,6 +108,7 @@ val listshop = listOf(//this is where the data is hold
         isFavourite = false
     ),
     Coffee(
+        id = 6,
         shop = "Open Book Coffee",
         reviews = 4.9f,
         address = "3660 Strawberry Hill St, Halifax, NS",
@@ -115,6 +121,7 @@ val listshop = listOf(//this is where the data is hold
         isFavourite = false
     ),
     Coffee(
+        id = 7,
         shop = "Suda Table",
         reviews = 4.8f,
         address = "5520 Almon St, Halifax, NS B3K 1T3",
@@ -128,6 +135,7 @@ val listshop = listOf(//this is where the data is hold
         isFavourite = false
     ),
     Coffee(
+        id = 8,
         shop = "Angélique French Café",
         reviews = 4.6f,
         address = "6466 Quinpool Rd, Halifax, NS B3L 1A8",
@@ -140,6 +148,7 @@ val listshop = listOf(//this is where the data is hold
         isFavourite = false
     ),
     Coffee(
+        id = 9,
         shop = "East Cup Cafe",
         reviews = 4.6f,
         address = "1936 Robie St, Halifax, NS B3H 0C3",
@@ -152,6 +161,7 @@ val listshop = listOf(//this is where the data is hold
         isFavourite = false
     ),
     Coffee(
+        id = 10,
         shop = "Dilly Dally Coffee Cafe",
         reviews = 4.7f,
         address = "6100 Quinpool Rd, Halifax, NS B3L 1A1",
@@ -164,6 +174,7 @@ val listshop = listOf(//this is where the data is hold
         isFavourite = false
     ),
     Coffee(
+        id = 11,
         shop = "Weird Harbour Espresso Bar",
         reviews = 4.8f,
         address = "1656 Barrington St, Halifax, NS B3J 0C2",
@@ -176,6 +187,7 @@ val listshop = listOf(//this is where the data is hold
         isFavourite = false
     ),
     Coffee(
+        id = 12,
         shop = "Buttercrème Cafe",
         reviews = 4.5f,
         address = "1452 Dresden Row, Halifax, NS B3J 3T5",
@@ -188,6 +200,7 @@ val listshop = listOf(//this is where the data is hold
         isFavourite = false
     ),
     Coffee(
+        id = 13,
         shop = "LaLa's Cafe",
         reviews = 4.7f,
         address = "1065 A Barrington St, Halifax, NS B3H 0B7",
@@ -200,6 +213,7 @@ val listshop = listOf(//this is where the data is hold
         isFavourite = false
     ),
     Coffee(
+        id = 14,
         shop = "Wired Monk",
         reviews = 4.5f,
         address = "5147 Morris St, Halifax, NS B3J 1B1",
@@ -212,6 +226,7 @@ val listshop = listOf(//this is where the data is hold
         isFavourite = false
     ),
     Coffee(
+        id = 15,
         shop = "Java Blend Coffee Roasters",
         reviews = 4.7f,
         address = "6027 North St, Halifax, NS B3K 1N9",
@@ -224,6 +239,7 @@ val listshop = listOf(//this is where the data is hold
         isFavourite = false
     ),
     Coffee(
+        id = 16,
         shop = "The Bread Lounge Bakery",
         reviews = 4.5f,
         address = "5880 Demone St, Halifax, NS B3K 1X9",
