@@ -38,7 +38,7 @@ private const val CURRENT_CAFE_ROUTE = "currentCafe/{cafeId}"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Navigation(coffeeShops: List<Coffee>) {
+fun Navigation(coffeeShops: List<Coffee>, onFavouriteToggle: (Int) -> Unit) {
 
     val mainViewModel: MainViewModel = viewModel()
     val navController = rememberNavController()
@@ -139,8 +139,12 @@ fun Navigation(coffeeShops: List<Coffee>) {
             }
             composable(route = "cafeList") {
                 CafeList(
-                    onSeeMore = {id ->
+                    cafes = coffeeShops,
+                    onSeeMore = { id ->
                         navController.navigate("currentCafe/$id")
+                    },
+                    onFavouriteToggle = { id ->
+                        mainViewModel.toggleFavourite(id)
                     }
                 )
             }

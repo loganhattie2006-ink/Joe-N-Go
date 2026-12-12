@@ -51,7 +51,6 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.example.joego.Data.Dao.CoffeeDao
-import com.example.joego.Data.Dao.listshop
 import com.example.joego.Data.Entity.Coffee
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material.icons.filled.Done
@@ -63,19 +62,24 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import com.example.joego.R
 import com.example.joego.ui.components.FavouriteButton
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CafeList(onSeeMore: (Int) -> Unit) {
+fun CafeList(
+    cafes: List<Coffee>,
+    onSeeMore: (Int) -> Unit,
+    onFavouriteToggle: (Int) -> Unit
+) {
     var selectedFilter by remember {
         mutableStateOf("All")
     }
 
     val displayedCafes = when (selectedFilter) {
-        "Favourite" -> listshop.filter { it.isFavourite }
-        else -> listshop
+        "Favourite" -> cafes.filter { it.isFavourite }
+        else -> cafes
     }
 
     LazyColumn {
@@ -92,7 +96,8 @@ fun CafeList(onSeeMore: (Int) -> Unit) {
                 cafe = cafe,
                 onClick = {
                     onSeeMore(cafe.id)
-                }
+                },
+                onFavouriteToggle = onFavouriteToggle
             )
         }
     }
@@ -102,7 +107,8 @@ fun CafeList(onSeeMore: (Int) -> Unit) {
 @Composable
 fun CafeCard(
     cafe: Coffee,
-    onClick: (Int) -> Unit
+    onClick: (Int) -> Unit,
+    onFavouriteToggle: (Int) -> Unit
 ) {
     Card (
         colors = CardDefaults.cardColors(
@@ -125,13 +131,12 @@ fun CafeCard(
                 .fillMaxSize() // box fills entire space
                 .padding(16.dp)
         ) {
-
-            Icon(
-                imageVector = Icons.Default.Favorite,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.secondary,
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
+            FavouriteButton(
+                isFavourite = cafe.isFavourite,
+                onToggle = {
+                    onFavouriteToggle(cafe.id)
+                },
+                modifier = Modifier.align(Alignment.BottomEnd)
             )
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),

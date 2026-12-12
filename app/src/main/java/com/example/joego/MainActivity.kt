@@ -36,7 +36,12 @@ class MainActivity : ComponentActivity() {
                     viewModel.loadCoffeeShops(db.CoffeeDao())
                 }
 
-                Navigation(coffeeShops = coffeeShops)
+//                Navigation(coffeeShops = coffeeShops)
+                Navigation(
+                    coffeeShops = coffeeShops,
+                    onFavouriteToggle = viewModel::toggleFavourite
+                )
+
             }
         }
     }
