@@ -53,6 +53,7 @@ import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.saveable.rememberSaveable
 import com.example.joego.ui.components.FavouriteButton
+import com.example.joego.ui.components.PlaceholderCafeImage
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -138,7 +139,7 @@ fun CafeCard(
                 onClick(cafe.id)
             },
 
-    ) {
+        ) {
 
         // Heart icon
         Box(
@@ -158,10 +159,9 @@ fun CafeCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier
             ) {
-                Image(
-                    painter = painterResource(cafe.pictures),
-                    contentDescription = "cafe.shop",
-                    contentScale = ContentScale.Crop,
+                PlaceholderCafeImage(
+                    image = cafe.pictures,
+                    contentDescription = cafe.shop,
                     modifier = Modifier
                         .size(80.dp)
                 )
@@ -218,22 +218,22 @@ fun Filter(
         options.forEachIndexed { index, label ->
             ToggleButton(
                 checked = selectedFilter == label,
-                        onCheckedChange = {
-                            onFilterSelected(label)
-                        },
+                onCheckedChange = {
+                    onFilterSelected(label)
+                },
                 modifier = Modifier.semantics { role = Role.RadioButton },
             ) {
                 Icon(
                     imageVector =
                         if (selectedFilter == label)
 
-                        checkedIcons[index]
+                            checkedIcons[index]
                         else
                             unCheckedIcons[index],
                     contentDescription = label
                 )
                 if (selectedFilter != label) {
-                Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
+                    Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
                     Text(label)
                 }
             }
@@ -364,4 +364,3 @@ fun isCurrentDay(
     return currentDay.value in
             startDay.value..endDay.value
 }
-
