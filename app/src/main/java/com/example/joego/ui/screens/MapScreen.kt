@@ -41,7 +41,9 @@ fun MapScreen(
     modifier: Modifier = Modifier,
     coffeeShops: List<Coffee> = emptyList(),
     onSeeMore: (Int) -> Unit = {},
-    onToggleFavourite: (Int) -> Unit = {}
+    onToggleFavourite: (Int) -> Unit = {},
+    cafeToShow: Int? = null,
+    onCafeShown: () -> Unit = {}
 ) {
     // id of the tapped cafe, null when the bottom sheet is closed
     var selectedCafeId by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -78,7 +80,19 @@ fun MapScreen(
                     puckBearing = PuckBearing.COURSE// tells the arrow to move
                     puckBearingEnabled = true// add the move marker
                 }
-                recenter() // zoom to the user on launch
+                if (cafeToShow == null) recenter() // zoom to the user on launch
+            }
+            MapEffect(cafeToShow) { _ ->
+                val cafe = coffeeShops.find { it.id == cafeToShow } ?: return@MapEffect
+                mapViewportState.flyTo(
+                    cameraOptions {
+                        center(Point.fromLngLat(cafe.long.toDouble(), cafe.lat.toDouble()))
+                        zoom(15.0)
+                    },
+                    MapAnimationOptions.mapAnimationOptions { duration(1500) }
+                )
+                selectedCafeId = cafe.id // opens the bottom sheet
+                onCafeShown() // clears the request so it only happens once
             }
             val markerIcon = rememberIconImage(
                 key = "coffee_marker",

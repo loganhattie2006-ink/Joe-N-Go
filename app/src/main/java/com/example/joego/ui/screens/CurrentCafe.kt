@@ -30,11 +30,16 @@ import androidx.compose.ui.unit.dp
 import com.example.joego.Data.Entity.Coffee
 import com.example.joego.ui.components.FavouriteButton
 import com.example.joego.ui.components.PlaceholderCafeImage
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material3.OutlinedButton
 
 @Composable
 fun CurrentCafe(
     cafe: Coffee,
     onToggleFavourite: () -> Unit,
+    onShowOnMap: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -60,6 +65,11 @@ fun CurrentCafe(
 
             Text(cafe.address)
             Text(cafe.hours)
+            OutlinedButton(onClick = onShowOnMap) {
+                Icon(Icons.Default.LocationOn, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text("Show on map")
+            }
             Text("Price: ${cafe.prices}")
             Text(cafe.description)
         }

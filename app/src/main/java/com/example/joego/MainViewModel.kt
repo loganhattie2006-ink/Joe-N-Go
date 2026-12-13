@@ -64,6 +64,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    private val _cafeToShowOnMap = MutableStateFlow<Int?>(null)
+    val cafeToShowOnMap: StateFlow<Int?> = _cafeToShowOnMap.asStateFlow()
+
+    fun showCafeOnMap(cafeId: Int) {
+        _cafeToShowOnMap.value = cafeId
+    }
+
+    fun clearCafeToShowOnMap() {
+        _cafeToShowOnMap.value = null
+    }
+
     private fun checkPermission(): Boolean {
         val context = getApplication<Application>()
         return ContextCompat.checkSelfPermission(
