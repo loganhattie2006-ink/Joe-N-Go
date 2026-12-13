@@ -51,6 +51,7 @@ import androidx.compose.material.icons.filled.DoneOutline
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.example.joego.ui.components.FavouriteButton
 
 
@@ -61,9 +62,13 @@ fun CafeList(
     onSeeMore: (Int) -> Unit,
     onFavouriteToggle: (Int) -> Unit
 ) {
-    var selectedFilter by remember {
+//    var selectedFilter by remember {
+//        mutableStateOf("All")
+//    }
+    var selectedFilter by rememberSaveable {
         mutableStateOf("All")
     }
+
 
     val displayedCafes = when (selectedFilter) {
 
@@ -88,11 +93,18 @@ fun CafeList(
 
     LazyColumn {
         item {
+//            Filter(
+//                onFilterSelected = { filter ->
+//                    selectedFilter = filter
+//                }
+//            )
             Filter(
+                selectedFilter = selectedFilter,
                 onFilterSelected = { filter ->
                     selectedFilter = filter
                 }
             )
+
         }
 
         items(displayedCafes) { cafe ->
@@ -175,7 +187,10 @@ fun CafeCard(
 // Composable credit: https://developer.android.com/develop/ui/compose/components/button-group
 @OptIn(ExperimentalFlexBoxApi::class)
 @Composable
-fun Filter(onFilterSelected: (String) -> Unit) {
+fun Filter(
+    selectedFilter: String,
+    onFilterSelected: (String) -> Unit
+) {
     val options = listOf("All", "Favourite", "Rating", "Open")
 
     val unCheckedIcons =
@@ -194,7 +209,6 @@ fun Filter(onFilterSelected: (String) -> Unit) {
             Icons.Default.HourglassFull
 
         )
-    var selectedIndex by remember { mutableIntStateOf(0) }
 
     FlowRow(
         modifier = Modifier
@@ -203,24 +217,23 @@ fun Filter(onFilterSelected: (String) -> Unit) {
     ) {
         options.forEachIndexed { index, label ->
             ToggleButton(
-                checked = selectedIndex == index,
-                onCheckedChange = {
-                    selectedIndex = index
-                    onFilterSelected(options[index])
-                },
+                checked = selectedFilter == label,
+                        onCheckedChange = {
+                            onFilterSelected(label)
+                        },
                 modifier = Modifier.semantics { role = Role.RadioButton },
             ) {
                 Icon(
                     imageVector =
-                        if (selectedIndex == index)
-                            checkedIcons[index]
+                        if (selectedFilter == label)
+
+                        checkedIcons[index]
                         else
                             unCheckedIcons[index],
                     contentDescription = label
                 )
-
-                if (selectedIndex != index) {
-                    Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
+                if (selectedFilter != label) {
+                Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
                     Text(label)
                 }
             }
