@@ -25,8 +25,9 @@ import com.mapbox.maps.plugin.locationcomponent.createDefault2DPuck
 import com.mapbox.maps.plugin.locationcomponent.location
 import com.mapbox.maps.plugin.viewport.data.FollowPuckViewportStateBearing
 import com.mapbox.maps.plugin.viewport.data.FollowPuckViewportStateOptions
-import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.res.painterResource
+import com.example.joego.R
+import com.mapbox.maps.extension.style.layers.properties.generated.IconAnchor
 import com.example.joego.Data.Entity.Coffee
 import com.example.joego.ui.components.CafeBottomSheet
 import com.example.joego.ui.components.CafeSearchBar
@@ -96,14 +97,19 @@ fun MapScreen(
             }
             val markerIcon = rememberIconImage(
                 key = "coffee_marker",
-                painter = rememberVectorPainter(Icons.Default.LocationOn)
+                painter = painterResource(R.drawable.coffee_marker)
+            )
+            val favouriteMarkerIcon = rememberIconImage(
+                key = "favourite_coffee_marker",
+                painter = painterResource(R.drawable.favourite_coffee_marker)
             )
             coffeeShops.forEach { shop ->
                 PointAnnotation(
                     point = Point.fromLngLat(shop.long.toDouble(), shop.lat.toDouble())
                 ) {
-                    iconImage = markerIcon
-                    iconSize = 2.0 // tweak if the pins look too small or too big
+                    iconImage = if (shop.isFavourite) favouriteMarkerIcon else markerIcon
+                    iconSize = 1.0 // tweak if the pins look too small or too big
+                    iconAnchor = IconAnchor.BOTTOM // pin tip sits on the cafe's location
                     interactionsState.onClicked {
                         selectedCafeId = shop.id
                         true // tap handled
